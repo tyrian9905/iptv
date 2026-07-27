@@ -77,7 +77,6 @@ local=/monitor.uu.qq.com/
 local=/mobileservice.cn/
 local=/mobilelog.upqzfile.com/
 local=/mobile.da.mgtv.com/
-local=/mime.baidu.com/
 local=/sofire.baidu.com/
 local=/cgicol.amap.com/
 local=/kuiniuca.com/
