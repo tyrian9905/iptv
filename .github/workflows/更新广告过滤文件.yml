@@ -14,6 +14,7 @@ jobs:
     steps:
     - name: 下载广告过滤文件
       run: |
+        wget -q https://raw.githubusercontent.com/hagezi/dns-blocklists/main/dnsmasq/pro.txt -O hagezi_pro.adb
         wget -q https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockfilterslite.txt -O 217heidai_adblockfilterslite.adb
         wget -q https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockdnslite.txt -O 217heidai_adblockdnslite.adb
         wget -q https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockdnsmasqlite.txt -O 217heidai_adblockdnsmasqlite.adb
