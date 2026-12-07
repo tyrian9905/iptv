@@ -11,7 +11,7 @@ jobs:
     steps:
       - name: Fetch IP and Update Cloudflare
         env:
-          CF_API_TOKEN: ${{ secrets.CF_DNS_API_TOKEN }}
+          CF_DNS_API_TOKEN: ${{ secrets.CF_DNS_API_TOKEN }}
         run: |
           # 1. 获取 IP 列表
           IP_LIST=$(curl -s "https://ip.164746.xyz/ipTop.html")
