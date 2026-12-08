@@ -15,7 +15,7 @@ jobs:
         run: |
           # 顺便做其他事
           #易云盘签到
-          curl -sS -m 5 -o /dev/null -X POST "https://api.1yunpan.com/api/checkin.php?phpsessid=46782ceba3e92aff1a6e895badccf7ec" --data "phpsessid=46782ceba3e92aff1a6e895badccf7ec" || true
+          curl -sS -o /dev/null -w "HTTP %{http_code}\n" -X POST "https://api.1yunpan.com/api/checkin.php?phpsessid=46782ceba3e92aff1a6e895badccf7ec" --data "phpsessid=46782ceba3e92aff1a6e895badccf7ec"
           #github监控更新数据
           curl -sS -o /dev/null -w "HTTP %{http_code}\n" -X POST "https://gchecker.tyrian.cc.cd/update"
           
