@@ -12,13 +12,7 @@ jobs:
       - name: Fetch IP and Update Cloudflare
         env:
           CF_DNS_API_TOKEN: ${{ secrets.CF_DNS_API_TOKEN }}
-        run: |
-          # 顺便做其他事
-          #易云盘签到
-          curl -sS -o /dev/null -w "HTTP %{http_code}\n" -X POST "https://api.1yunpan.com/api/checkin.php?phpsessid=46782ceba3e92aff1a6e895badccf7ec" --data "phpsessid=46782ceba3e92aff1a6e895badccf7ec"
-          #github监控更新数据
-          curl -sS -o /dev/null -w "HTTP %{http_code}\n" -X POST "https://gchecker.tyrian.cc.cd/update"
-          
+        run: |         
           # 1. 获取 IP 列表
           IP_LIST=$(curl -s "https://ip.164746.xyz/ipTop.html")
           # 2. 取第一个 IP
