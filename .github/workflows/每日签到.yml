@@ -6,7 +6,7 @@ on:
   workflow_dispatch: # 允许手动触发
 
 jobs:
-  签到:
+  check-in:
     runs-on: ubuntu-latest
     steps:
       - name: 每日签到
