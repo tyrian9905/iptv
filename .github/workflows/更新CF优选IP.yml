@@ -2,7 +2,7 @@ name: 更新CF优选IP
 on:
   schedule:
     # 北京时间凌晨2点 = UTC时间前一天18点
-    - cron: '30 0,8,16 * * *'
+    - cron: '08 0,8,16 * * *'
   workflow_dispatch: # 允许手动触发
 
 jobs:
