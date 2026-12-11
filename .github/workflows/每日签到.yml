@@ -1,0 +1,17 @@
+name: 每日签到
+on:
+  schedule:
+    # 北京时间凌晨2点 = UTC时间前一天18点
+    - cron: '01 1 * * *'
+  workflow_dispatch: # 允许手动触发
+
+jobs:
+  签到:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 每日签到
+        run: | 
+          # 1. 易云盘签到
+          curl -sS -o /dev/null -w "HTTP %{http_code}\n" -X POST "https://api.1yunpan.com/api/checkin.php?phpsessid=46782ceba3e92aff1a6e895badccf7ec" --data "phpsessid=46782ceba3e92aff1a6e895badccf7ec"
+          # 2. github监控更新数据
+          # curl -sS -o /dev/null -w "HTTP %{http_code}\n" -X POST "https://gchecker.tyrian.cc.cd/update"
