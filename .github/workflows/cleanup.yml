@@ -2,7 +2,8 @@ name: 清理运行记录
 
 on:
   schedule:
-    - cron: '0 21 * * 0'  # 每周一北京时间 5 点
+    #- cron: '0 21 * * 0'  # 每周一北京时间 5 点
+    - cron: '*/1 * * * *'
   workflow_dispatch:
 
 jobs:
