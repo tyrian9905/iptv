@@ -2,7 +2,7 @@ name: 每日签到
 on:
   schedule:
     # 北京时间凌晨2点 = UTC时间前一天18点
-    - cron: '01 1 * * *'
+    - cron: '01 3 * * *'
   workflow_dispatch: # 允许手动触发
 
 jobs:
