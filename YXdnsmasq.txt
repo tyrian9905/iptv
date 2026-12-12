@@ -230,4 +230,3 @@ local=/evt.mxplay.com/
 local=/gdtimg.com/
 local=/events.data.microsoft.com/
 address=/github.com/20.205.243.166
-address=/k3v6.bao2.top/192.168.123.1
