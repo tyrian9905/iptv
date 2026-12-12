@@ -1,0 +1,44 @@
+name: 更新CF优选IP
+on:
+  schedule:
+    # UTC时间0点 =北京时间08点
+    - cron: '08 0,6,12 * * *'
+  workflow_dispatch: # 允许手动触发
+
+jobs:
+  update-dns:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch IP and Update Cloudflare
+        env:
+          CF_DNS_API_TOKEN: ${{ secrets.CF_DNS_API_TOKEN }}
+        run: |
+          # 顺便做 github监控更新数据
+          curl -sS -o /dev/null -w "HTTP %{http_code}\n" -X POST "https://gchecker.tyrian.cc.cd/update"
+          
+          # 1. 获取 IP 列表
+          IP_LIST=$(curl -s "https://ip.164746.xyz/ipTop.html")
+          # 2. 取第一个 IP
+          FIRST_IP=$(echo "$IP_LIST" | cut -d',' -f1 | tr -d ' \r\n')
+          
+          # 3. 校验 IP 是否为空或格式错误，如果无效则取消
+          if ! echo "$FIRST_IP" | grep -Eq '^([0-9]{1,3}\.){3}[0-9]{1,3}$'; then
+            echo "获取到的 IP 无效: '$FIRST_IP'，任务取消。"
+            exit 0
+          fi
+          echo "准备更新 DNS 到 IP: $FIRST_IP"
+
+          # 4. 调用 Cloudflare API 更新 DNS
+          RESPONSE=$(curl -s -X PUT "https://api.cloudflare.com/client/v4/zones/dfc71e16bd34b9a64a4aa8fa6ab5c4eb/dns_records/d0a89c96232f7e8b82acc3ad901874ec" \
+            -H "Authorization: Bearer ${CF_DNS_API_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data "{\"type\":\"A\",\"name\":\"cfspeed.tyrian.cc.cd\",\"content\":\"${FIRST_IP}\",\"ttl\":1,\"proxied\":false}")
+          
+          # 5. 检查 API 响应
+          if echo "$RESPONSE" | grep -q '"success":true'; then
+            echo "✅ DNS 更新成功！"
+          else
+            echo "❌ DNS 更新失败："
+            echo "$RESPONSE"
+            exit 1
+          fi
